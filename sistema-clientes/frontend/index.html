@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Clientes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f4f6f9; color: #333; }
+    header { background: #2563eb; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.3rem; }
+    header a { color: white; text-decoration: none; background: #1d4ed8; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.9rem; }
+    main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    .buscador { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .buscador input { flex: 1; padding: 0.5rem 0.8rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
+    .buscador button { padding: 0.5rem 1rem; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .buscador button.reset { background: #6b7280; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    th { background: #f1f5f9; text-align: left; padding: 0.75rem 1rem; font-size: 0.85rem; text-transform: uppercase; color: #6b7280; }
+    td { padding: 0.75rem 1rem; border-top: 1px solid #f1f5f9; font-size: 0.95rem; }
+    tr:hover td { background: #f8fafc; }
+    .acciones { display: flex; gap: 0.4rem; }
+    .btn-edit { background: #f59e0b; color: white; border: none; padding: 0.3rem 0.7rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+    .btn-del { background: #ef4444; color: white; border: none; padding: 0.3rem 0.7rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+    .mensaje { padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.95rem; }
+    .ok { background: #d1fae5; color: #065f46; }
+    .error { background: #fee2e2; color: #991b1b; }
+    .vacio { text-align: center; color: #9ca3af; padding: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sistema de Clientes</h1>
+    <a href="/static/form.html">+ Nuevo cliente</a>
+  </header>
+  <main>
+    <div id="mensaje"></div>
+    <div class="buscador">
+      <input type="text" id="q" placeholder="Buscar por nombre, apellido, documento o email…" />
+      <button onclick="buscar()">Buscar</button>
+      <button class="reset" onclick="cargarTodos()">Limpiar</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Nombre</th><th>Documento</th><th>Email</th><th>Teléfono</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get("ok")) mostrarMensaje(params.get("ok"), "ok");
+    if (params.get("err")) mostrarMensaje(params.get("err"), "error");
+
+    function mostrarMensaje(texto, tipo) {
+      const el = document.getElementById("mensaje");
+      el.className = `mensaje ${tipo}`;
+      el.textContent = texto;
+      setTimeout(() => el.textContent = "", 4000);
+    }
+
+    function renderTabla(clientes) {
+      const tbody = document.getElementById("tbody");
+      if (!clientes.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="vacio">No hay clientes para mostrar.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = clientes.map(c => `
+        <tr>
+          <td>${c.id}</td>
+          <td>${c.nombre} ${c.apellido}</td>
+          <td>${c.documento}</td>
+          <td>${c.email}</td>
+          <td>${c.telefono || "—"}</td>
+          <td class="acciones">
+            <button class="btn-edit" onclick="editar(${c.id})">Editar</button>
+            <button class="btn-del" onclick="eliminar(${c.id})">Eliminar</button>
+          </td>
+        </tr>`).join("");
+    }
+
+    async function cargarTodos() {
+      document.getElementById("q").value = "";
+      try { renderTabla(await api.listar()); }
+      catch (e) { mostrarMensaje(e.message, "error"); }
+    }
+
+    async function buscar() {
+      const q = document.getElementById("q").value.trim();
+      if (!q) return cargarTodos();
+      try { renderTabla(await api.buscar(q)); }
+      catch (e) { mostrarMensaje(e.message, "error"); }
+    }
+
+    function editar(id) {
+      location.href = `/static/form.html?id=${id}`;
+    }
+
+    async function eliminar(id) {
+      if (!confirm("¿Eliminar este cliente?")) return;
+      try {
+        await api.eliminar(id);
+        mostrarMensaje("Cliente eliminado.", "ok");
+        cargarTodos();
+      } catch (e) {
+        mostrarMensaje(e.message, "error");
+      }
+    }
+
+    document.getElementById("q").addEventListener("keydown", e => {
+      if (e.key === "Enter") buscar();
+    });
+
+    cargarTodos();
+  </script>
+</body>
+</html>

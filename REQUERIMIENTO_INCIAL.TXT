@@ -1,0 +1,100 @@
+Sí. Te dejo un requerimiento simple y usable para una **prueba conceptual**.
+
+## Requerimiento funcional
+
+**Proyecto:** Sistema de carga y consulta de clientes
+**Objetivo:**
+Construir una aplicación de prueba que permita registrar clientes y consultar su información de manera simple, para validar la viabilidad funcional y técnica de una futura solución más completa.
+
+## Alcance de la prueba conceptual
+
+La aplicación deberá permitir:
+
+* Cargar datos de clientes manualmente.
+* Visualizar el listado de clientes cargados.
+* Consultar el detalle de un cliente específico.
+* Buscar clientes por datos básicos.
+* Editar información de un cliente.
+* Eliminar un cliente cargado.
+
+## Funcionalidades mínimas
+
+### 1. Alta de clientes
+
+El sistema deberá permitir ingresar un cliente con los siguientes campos mínimos:
+
+* ID o identificador único
+* Nombre
+* Apellido
+* DNI o documento
+* Email
+* Teléfono
+* Dirección
+* Fecha de alta
+
+### 2. Listado de clientes
+
+El sistema deberá mostrar un listado con los clientes cargados, incluyendo como mínimo:
+
+* ID
+* Nombre y apellido
+* Documento
+* Email
+* Teléfono
+
+### 3. Consulta de cliente
+
+El sistema deberá permitir seleccionar un cliente y visualizar su información completa.
+
+### 4. Búsqueda de clientes
+
+El sistema deberá permitir buscar clientes por alguno de estos criterios:
+
+* Nombre
+* Apellido
+* Documento
+* Email
+
+### 5. Modificación de clientes
+
+El sistema deberá permitir actualizar los datos de un cliente existente.
+
+### 6. Baja de clientes
+
+El sistema deberá permitir eliminar un cliente del sistema.
+
+## Requerimientos no funcionales
+
+* La aplicación debe ser simple y clara.
+* La interfaz debe permitir probar fácilmente la carga y consulta.
+* Los datos deben persistirse en una base de datos.
+* La solución debe estar preparada para ampliarse en el futuro.
+* Debe contemplarse validación básica de campos obligatorios.
+
+## Reglas básicas de negocio
+
+* No se debe permitir registrar dos clientes con el mismo documento.
+* El email debe tener formato válido.
+* Los campos nombre, apellido y documento son obligatorios.
+* Cada cliente debe tener un identificador único.
+
+## Resultado esperado de la prueba
+
+Se espera contar con una aplicación básica que permita demostrar:
+
+* La carga correcta de clientes.
+* La consulta rápida de la información almacenada.
+* La capacidad de búsqueda y mantenimiento de datos.
+* La base inicial para evolucionar luego a una solución más robusta.
+
+## Criterio de éxito
+
+La prueba conceptual será considerada satisfactoria si:
+
+* Se pueden crear clientes sin errores.
+* Se pueden listar y consultar correctamente.
+* Se puede buscar por datos básicos.
+* Se puede editar y eliminar información.
+* La aplicación funciona de punta a punta con persistencia de datos.
+
+Puedo también pasártelo en formato más formal tipo **documento de requerimientos de negocio** o en versión **más técnica para desarrollo**.
