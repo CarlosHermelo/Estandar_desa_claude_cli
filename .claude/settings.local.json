@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/u14527001/.claude/**)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(list\\(d.get\\('hooks',{}\\).keys\\(\\)\\)\\)\")",
+      "Bash(python3 -c \" import sys, json try: d = json.load\\(sys.stdin\\) mcps = d.get\\('mcpServers', {}\\) for name in mcps: print\\(f'✓ {name}'\\) if not mcps: print\\('ninguno instalado'\\) except: print\\('sin configuración previa'\\) \")",
+      "Bash(npx @modelcontextprotocol/server-playwright --version)",
+      "Bash(npx --yes @modelcontextprotocol/server-playwright)",
+      "Bash(npx --yes @playwright/mcp)",
+      "Bash(npm list:*)",
+      "Bash(npx @playwright/mcp --version)",
+      "Bash(npm install:*)",
+      "Bash(where playwright-mcp:*)",
+      "Bash(where npx:*)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\u14527001\\.claude",
+      "c:\\Users\\u14527001\\Downloads\\estandar_desarrollo_claude\\.claude"
+    ]
+  }
+}

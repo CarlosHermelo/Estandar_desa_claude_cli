@@ -1,0 +1,70 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python validate_bash.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -m pytest --tb=short -q 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import datetime; open('CHANGELOG.md', 'a').write(f'\\n- [{datetime.datetime.now().strftime(\\\"%Y-%m-%dT%H:%M:%S\\\")}] SubagentStop: subagente finalizado\\n')\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git status 2>/dev/null && echo '---' && cat CONTEXT.md 2>/dev/null || echo 'CONTEXT.md no encontrado'"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import datetime, shutil, os; ts = datetime.datetime.now().strftime('%Y%m%dT%H%M%S'); [shutil.copy(f, f'artifacts/history/{os.path.basename(f)}.{ts}.bak') for f in ['CONTEXT.md','CHANGELOG.md'] if os.path.exists(f)]; print('PreCompact: backup completado')\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -Command \"$notification = [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]; Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('El Orquestador finalizó el ciclo.', 'Claude Code — sistema-clientes-poc', 0, 64)\""
+          }
+        ]
+      }
+    ]
+  }
+}
